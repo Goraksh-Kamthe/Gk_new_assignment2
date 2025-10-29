@@ -1,0 +1,41 @@
+<div class="player-container">
+  <video
+    #videoPlayer
+    width="640"
+    (timeupdate)="onTimeUpdate()"
+    (loadedmetadata)="onTimeUpdate()"
+    controlslist="nodownload"
+  >
+    <source [src]="videoSrc" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="controls">
+    <button (click)="togglePlay()">{{ isPlaying ? 'Pause' : 'Play' }}</button>
+    <button (click)="skip(-10)">⏪ -10s</button>
+    <button (click)="skip(10)">⏩ +10s</button>
+
+    <label>Speed:
+      <select [(ngModel)]="playbackRate" (change)="changeSpeed($event)">
+        <option *ngFor="let s of [0.5, 1, 1.25, 1.5, 2]" [value]="s">{{ s }}x</option>
+      </select>
+    </label>
+  </div>
+
+  <input
+    type="range"
+    min="0"
+    [max]="duration"
+    step="0.1"
+    [value]="currentTime"
+    (input)="onSeek($event)"
+    class="seekbar"
+  />
+
+  <div class="timeline">
+    <div *ngFor="let thumb of thumbnails" class="thumb" (click)="jumpToFrame(thumb.time)">
+      <img [src]="thumb.src" [alt]="thumb.time + 's frame'" />
+      <span>{{ thumb.time }}s</span>
+    </div>
+  </div>
+</div>
